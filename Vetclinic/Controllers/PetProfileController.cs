@@ -49,7 +49,7 @@ public class PetProfileController : Controller
     public async Task<IActionResult> Edit(int id)
     {
         var profile = await _db.PetProfiles
-                               .Include(p => p.Pet)   // ← navigation loaded
+                               .Include(p => p.Pet)   // <--  navigation loaded
                                .FirstOrDefaultAsync(p => p.Id == id);
         return profile == null ? NotFound() : View(profile);
     }
@@ -62,6 +62,7 @@ public class PetProfileController : Controller
             using var reader = new StreamReader(txtFile.OpenReadStream());
             model.VetNotes = await reader.ReadToEndAsync();
         }
+
         if (ModelState.IsValid)
         {
             _db.Update(model);

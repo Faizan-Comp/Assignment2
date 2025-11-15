@@ -1,0 +1,3 @@
+@VetClinic.Api_HostAddress = http://localhost:7231
+
+GET {{VetClinic.Api_HostAddress}}/swagger/index.html
