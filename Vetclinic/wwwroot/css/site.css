@@ -1,0 +1,128 @@
+﻿/* wwwroot/css/site.css - Vet Clinic theme */
+
+:root {
+    --clr-primary: #00796b; /* teal */
+    --clr-primary-dark: #004c40;
+    --clr-secondary: #ffb74d; /* amber */
+    --clr-light-bg: #f1f8e9;
+    --clr-danger: #d32f2f;
+    --border-radius: .5rem;
+    --shadow: 0 .125rem .25rem rgba(0,0,0,.15);
+}
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: var(--clr-light-bg);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- navbar ---------- */
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.navbar {
+    background-color: var(--clr-primary) !important;
+}
+
+    .navbar .nav-link {
+        color: rgba(255,255,255,.85) !important;
+    }
+
+        .navbar .nav-link:hover {
+            color: #fff !important;
+        }
+
+/* ---------- cards ---------- */
+.card {
+    border: none;
+    box-shadow: var(--shadow);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.card-header {
+    background-color: var(--clr-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ---------- buttons ---------- */
+.btn-primary {
+    background-color: var(--clr-primary);
+    border-color: var(--clr-primary);
+}
+
+    .btn-primary:hover {
+        background-color: var(--clr-primary-dark);
+        border-color: var(--clr-primary-dark);
+    }
+
+.btn-danger {
+    background-color: var(--clr-danger);
+    border-color: var(--clr-danger);
+}
+
+/* ---------- tables ---------- */
+.table thead {
+    background-color: var(--clr-primary);
+    color: #fff;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 121, 107, .08);
+}
+
+/* ---------- forms ---------- */
+.form-control, .form-select {
+    border-radius: var(--border-radius);
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--clr-secondary);
+        box-shadow: 0 0 0 .2rem rgba(255, 183, 77, .25);
+    }
+
+/* ---------- footer ---------- */
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    line-height: 60px;
+    background-color: #fff;
+    border-top: 1px solid #dee2e6;
+    text-align: center;
+    font-size: .9rem;
+    color: #6c757d;
+}
+
+/* ---------- subtle paw background ---------- */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url('data:image/svg+xml;utf8,\
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\
+            <path d="M25 30c-2.2 0-4 1.8-4 4v8c0 2.2 1.8 4 4 4s4-1.8 4-4v-8c0-2.2-1.8-4-4-4zm50 0c-2.2 0-4 1.8-4 4v8c0 2.2 1.8 4 4 4s4-1.8 4-4v-8c0-2.2-1.8-4-4-4zm-25 10c-2.2 0-4 1.8-4 4v12c0 2.2 1.8 4 4 4s4-1.8 4-4V44c0-2.2-1.8-4-4-4zm0 20c-2.2 0-4 1.8-4 4v8c0 2.2 1.8 4 4 4s4-1.8 4-4v-8c0-2.2-1.8-4-4-4z" fill="%2300796b" opacity=".03"/>\
+        </svg>');
+    background-size: 120px;
+    z-index: -1;
+}
+
+/* ---------- pre tag (notes) ---------- */
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: var(--border-radius);
+    padding: 1rem;
+}

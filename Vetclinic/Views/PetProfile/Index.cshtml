@@ -1,0 +1,8 @@
+﻿@model VetClinic.Models.PetProfile
+@{
+    ViewData["Title"] = "Vet Notes";
+}
+<h2>Vet Notes for @Model.Pet.Name</h2>
+<pre class="border p-3 bg-light">@Model.VetNotes</pre>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-controller="Pet" asp-action="Index" class="btn btn-secondary">Back</a>

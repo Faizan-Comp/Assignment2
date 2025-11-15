@@ -1,0 +1,38 @@
+﻿@model IEnumerable<VetClinic.Models.Pet>
+@{
+    ViewData["Title"] = "Pets";
+}
+<h2>@ViewData["Title"]</h2>
+<a asp-action="Create" class="btn btn-primary mb-2">Add Pet</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Species</th>
+            <th>Microchip</th>
+            <th>Doctor</th>
+            <th>Profile</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Species</td>
+                <td>@p.MicrochipId</td>
+                <td>@p.VetDoctor?.Name</td>
+                <td>
+                    <a asp-controller="PetProfile" asp-action="Index" asp-route-petId="@p.Id"
+                       class="btn btn-sm btn-info">Notes</a>
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete pet?')">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

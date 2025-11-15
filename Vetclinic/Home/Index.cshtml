@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Vet Clinic</h1>
+    <p class="lead">Manage veterinarians, pets and medical notes.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">Doctors</div>
+            <div class="card-body">
+                <p>View, add, or edit veterinarian profiles.</p>
+                <a asp-controller="VetDoctor" asp-action="Index" class="btn btn-primary">Go →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">Pets</div>
+            <div class="card-body">
+                <p>Maintain pet records and assign doctors.</p>
+                <a asp-controller="Pet" asp-action="Index" class="btn btn-success">Go →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">Profiles</div>
+            <div class="card-body">
+                <p>Medical notes (form or file upload).</p>
+                <span class="text-muted">Open a pet → Notes</span>
+            </div>
+        </div>
+    </div>
+</div>

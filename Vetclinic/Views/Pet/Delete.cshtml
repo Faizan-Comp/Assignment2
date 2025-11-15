@@ -1,0 +1,21 @@
+﻿@model VetClinic.Models.Pet
+@{
+    ViewData["Title"] = "Delete Pet";
+}
+<h2>@ViewData["Title"]</h2>
+
+<h4>Are you sure you want to delete <strong>@Model.Name</strong>?</h4>
+<dl class="row">
+    <dt class="col-sm-2">Species</dt>
+    <dd class="col-sm-10">@Model.Species</dd>
+    <dt class="col-sm-2">Microchip</dt>
+    <dd class="col-sm-10">@Model.MicrochipId</dd>
+    <dt class="col-sm-2">Doctor</dt>
+    <dd class="col-sm-10">@Model.VetDoctor?.Name</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel (Undo)</a>
+</form>

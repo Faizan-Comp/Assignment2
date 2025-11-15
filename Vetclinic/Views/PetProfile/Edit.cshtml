@@ -1,0 +1,23 @@
+﻿@model VetClinic.Models.PetProfile
+@{
+    ViewData["Title"] = "Edit Vet Notes";
+}
+<h2>Edit Vet Notes for @Model.Pet.Name</h2>
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="PetId" type="hidden" />
+    <div class="form-group">
+        <label>Current notes (edit or replace by file):</label>
+        <textarea asp-for="VetNotes" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="VetNotes" class="text-danger"></span>
+    </div>
+    <div class="form-group mt-2">
+        <label>Upload new .txt file (optional):</label>
+        <input type="file" name="txtFile" class="form-control" accept=".txt" />
+    </div>
+    <button class="btn btn-primary mt-3">Save</button>
+    <a asp-action="Index" asp-route-petId="@Model.PetId" class="btn btn-secondary mt-3">Cancel</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
